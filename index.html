@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SCTTech | Chris Kardell – Developer, Author, Martial Artist</title>
+  <meta name="description" content="Open-source projects, tutorials and videos from Chris Kardell (SCTTech): web visualization tools, VS Code extensions, Android apps, and a Manning book on financial software.">
+  <meta name="theme-color" content="#0b1626">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:title" content="SCTTech – Chris Kardell">
+  <meta property="og:description" content="Open-source projects, tutorials and videos on software, Aikido, Brazilian Jiu-Jitsu, and learning.">
+  <meta property="og:image" content="https://scttech.github.io/assets/scttech_logo_640.png">
+  <meta property="og:url" content="https://scttech.github.io/">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // Apply saved theme before paint to avoid a flash.
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#projects">Skip to projects</a>
+
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="#top" aria-label="SCTTech home">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="4" y="4" width="40" height="40" rx="3" class="mark__sq"/>
+          <circle cx="24" cy="24" r="14" class="mark__ci"/>
+          <path d="M24 13 35 32H13Z" class="mark__tri"/>
+        </svg>
+        <span>SCT<b>Tech</b></span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#videos">Videos</a>
+        <a href="#about">About</a>
+        <a href="#connect">Connect</a>
+        <button class="theme" id="theme" type="button" aria-label="Toggle light/dark theme">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 13.2A8.5 8.5 0 0 1 10.8 3 8.5 8.5 0 1 0 21 13.2Z" fill="currentColor"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="shapes" aria-hidden="true">
+        <svg viewBox="0 0 600 600">
+          <rect class="s s--sq" x="120" y="120" width="360" height="360" rx="10"/>
+          <circle class="s s--ci" cx="300" cy="300" r="210"/>
+          <path class="s s--tri" d="M300 110 470 410H130Z"/>
+        </svg>
+      </div>
+      <div class="wrap hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow"><span class="dot"></span> Orlando, FL</p>
+          <h1>Building things.<br><span class="grad">Sharing how they work.</span></h1>
+          <p class="lead">Hello, I'm Chris! I write software, teach, and practice both Aikido and Brazilian Jiu-Jitsu. This site provides some information on the open-source projects, tutorials and videos I put out into the world.</p>
+          <div class="cta">
+            <a class="btn btn--primary" href="#projects">Explore projects</a>
+            <a class="btn" href="https://github.com/scttech" rel="noopener">
+              <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              GitHub
+            </a>
+            <a class="btn" href="#videos">Watch</a>
+          </div>
+        </div>
+        <figure class="hero__logo">
+          <img src="assets/scttech_logo_640.png" width="640" height="626" alt="SCTTech logo: a brushstroke square containing a circle containing a blue triangle, above the text SCTTech">
+        </figure>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/></svg> The Square · Structure</p>
+          <h2>Projects</h2>
+          <p class="sub">A selection of what I'm building and sharing. Everything is open source; click through for code, docs and (where available) a live demo.</p>
+        </header>
+
+        <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+        <div class="grid grid--pinned" id="pinned"></div>
+        <div class="grid" id="grid" aria-live="polite"></div>
+        <nav class="pager" id="pager" aria-label="Project pages" hidden>
+          <button type="button" class="pager__btn" id="prev" aria-label="Previous projects">← Prev</button>
+          <span class="pager__dots" id="dots"></span>
+          <span class="pager__status" id="status"></span>
+          <button type="button" class="pager__btn" id="next" aria-label="Next projects">Next →</button>
+        </nav>
+
+        <noscript><p class="sub">JavaScript is needed to list projects here. Browse them all on <a href="https://github.com/scttech?tab=repositories">GitHub</a>.</p></noscript>
+
+        <p class="more">Plus plenty of smaller experiments. <a href="https://github.com/scttech?tab=repositories">See every repository on GitHub →</a></p>
+      </div>
+    </section>
+
+    <!-- TEACHING -->
+    <section id="teaching" class="section section--alt">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5-9 4.5Z"/><path d="M7 12v4.5c2.8 2 7.2 2 10 0V12"/></svg> Teaching</p>
+          <h2>Teaching</h2>
+          <p class="sub">I've taught computer science courses at <a href="https://www.snhu.edu" rel="noopener">Southern New Hampshire University</a>. Where I've published sample code and supporting material for a course, it's linked below, and open to anyone who wants to learn from it.</p>
+        </header>
+        <div class="courses">
+          <article class="course">
+            <p class="course__code">CS-350 <span>Undergraduate</span></p>
+            <h3>Emerging Systems Architectures &amp; Technologies</h3>
+            <p>Embedded systems on the Raspberry Pi. The repo holds the thermostat project and supporting material, plus extra projects like a traffic light for after the class.</p>
+            <ul class="tags"><li>python3</li><li>raspberry-pi</li><li>embedded</li></ul>
+            <a class="course__link" href="https://github.com/scttech/SNHU_CS350" rel="noopener">Course repo on GitHub →</a>
+          </article>
+          <article class="course">
+            <p class="course__code">CS-360 <span>Undergraduate</span></p>
+            <h3>Mobile Architecture &amp; Programming</h3>
+            <p>Building Android apps in Java. Runnable samples that illustrate the course topics, tested against recent Android API levels.</p>
+            <ul class="tags"><li>android</li><li>java</li></ul>
+            <a class="course__link" href="https://github.com/scttech/CS360-Java" rel="noopener">Course repo on GitHub →</a>
+          </article>
+          <article class="course">
+            <p class="course__code">CS-510 <span>Graduate</span></p>
+            <h3>Operating Systems Principles &amp; Applications</h3>
+            <p>Process management, memory allocation, file systems and device management, and how to evaluate an operating system's resource management.</p>
+            <ul class="tags"><li>operating-systems</li></ul>
+            <a class="course__link" href="https://github.com/scttech/SNHU_CS510" rel="noopener">Course repo on GitHub →</a>
+          </article>
+          <article class="course">
+            <p class="course__code">CS-600 <span>Graduate</span></p>
+            <h3>Software Design &amp; Development</h3>
+            <p>A multi-module Spring Boot project in which every module stays exactly as it was when covered in class, so you can run each stage of the course on its own.</p>
+            <ul class="tags"><li>java</li><li>spring-boot</li><li>vaadin</li><li>domain-driven-design</li></ul>
+            <a class="course__link" href="https://github.com/scttech/SNHU_CS600" rel="noopener">Course repo on GitHub →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEOS -->
+    <section id="videos" class="section">
+      <div class="wrap">
+        <header class="section__head">
+          <p class="eyebrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg> The Circle · Flow</p>
+          <h2>On YouTube</h2>
+          <p class="sub">Two channels, two sides of the same practice: continuous, patient learning.</p>
+        </header>
+        <div class="videos">
+          <a class="vcard vcard--aikido" href="https://www.youtube.com/@AikidoChris" rel="noopener">
+            <div class="vcard__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17 4.25 4.25 0 0 0 0-8.5 4.25 4.25 0 0 1 0-8.5Z" fill="currentColor" stroke="none"/></svg></div>
+            <h3>@AikidoChris</h3>
+            <p>Aikido training, techniques and reflections on the Way of harmony.</p>
+            <span class="vcard__go">Visit channel →</span>
+          </a>
+          <a class="vcard vcard--byte" href="https://www.youtube.com/@ByteSizedChris" rel="noopener">
+            <div class="vcard__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" fill="none"/></svg></div>
+            <h3>@ByteSizedChris</h3>
+            <p>Bite-sized software, programming and tech videos to go with the code on GitHub.</p>
+            <span class="vcard__go">Visit channel →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="wrap about">
+        <header class="section__head">
+          <p class="eyebrow"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 21 20H3Z"/></svg> The Triangle · Energy</p>
+          <h2>About</h2>
+        </header>
+        <div class="about__body">
+          <p>I'm a software developer, educator and author based in Orlando, Florida. I like building small, focused tools (especially visual, interactive ones that make hard ideas easier to see) and sharing the code so others can learn from it.</p>
+          <p>I co-authored <a href="https://www.manning.com/books/build-financial-software-with-generative-ai-from-scratch" target="_blank" rel="noopener noreferrer"><em>Build Financial Software with Generative AI</em></a> (<a href="https://github.com/scttech/Build_Financial_Software">code on GitHub</a>) with Mark Brouwer for Manning Publications, and I've taught computer science at SNHU.</p>
+          <p>The logo is built from the three Aikido symbols: the <strong>Square</strong> (stability and foundation), the <strong>Circle</strong> (flow and harmony) and the <strong>Triangle</strong> (energy and creation). They're a good model for software, too.</p>
+          <p>When I'm not on the keyboard, you can usually find me on the mat. Training has been a constant for most of my life, and the same habits (patience, showing up, small steady improvements) carry straight into how I build and teach.</p>
+          <ul class="mat">
+            <li><span class="mat__art">Aikido</span><b>Black belt</b><span>Training since 1987</span></li>
+            <li><span class="mat__art">Brazilian Jiu-Jitsu</span><b>Brown belt</b><span>Training since 2016</span></li>
+          </ul>
+        </div>
+        <ul class="triad">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/></svg><b>Square</b><span>Solid foundations: tests, structure, clean design.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg><b>Circle</b><span>Flow: adapting, iterating, staying in motion.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 21 20H3Z"/></svg><b>Triangle</b><span>Energy: turning ideas into working things.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONNECT -->
+    <section id="connect" class="section section--alt">
+      <div class="wrap connect">
+        <h2>Let's connect</h2>
+        <p class="sub">The best place to follow along is GitHub, and LinkedIn is the best place to reach me. Stars, issues and pull requests are always welcome.</p>
+        <div class="cta cta--center">
+          <a class="btn btn--primary" href="https://github.com/scttech" rel="noopener">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/christopher-kardell-35a085383/" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://www.youtube.com/@ByteSizedChris" rel="noopener">ByteSizedChris</a>
+          <a class="btn" href="https://www.youtube.com/@AikidoChris" rel="noopener">AikidoChris</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>© <span id="year">2026</span> SCTTech · Chris Kardell</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
