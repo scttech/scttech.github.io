@@ -156,6 +156,10 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; margin: 0; letter
 .pager__dot[aria-current="page"] { background: var(--grad); border-color: transparent; transform: scale(1.15); }
 .pager__status { color: var(--muted); font-size: .9rem; min-width: 7ch; text-align: center; }
 
+.card__cover { position: relative; z-index: 1; display: block; width: 180px; transition: transform .2s; }
+.card__cover img { width: 100%; height: auto; border-radius: 4px 10px 10px 4px; box-shadow: 0 18px 40px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .08); }
+.card__cover:hover { transform: translateY(-4px) rotate(-1deg); }
+@media (max-width: 760px) { .card__cover { width: 140px; order: -1; } }
 .buy { align-self: flex-start; position: relative; z-index: 1; padding: 10px 20px; border-radius: 10px; background: var(--grad-ink); color: #fff; font-weight: 600; text-decoration: none; transition: transform .15s, box-shadow .15s; }
 .buy:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0, 200, 255, .35); }
 .badge { align-self: flex-start; font: 700 .7rem var(--font-head); letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--grad-ink); color: #fff; }

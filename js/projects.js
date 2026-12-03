@@ -1,7 +1,7 @@
 // Curated list of projects shown on the site.
 // To add one: copy an entry, change the fields. `repo` is the GitHub repo name under github.com/scttech.
 // Optional: `demo` (live URL), `featured: true` (wider card, sorted first),
-// `logo` (a square image in assets/logos/, shown beside the title).
+// `logo` (a square image in assets/logos/, shown beside the title), `cover` (a book cover for a featured card).
 // Categories: web | tools | mobile | learning | book
 window.CATEGORIES = [
   { id: "all",      label: "All" },
@@ -18,7 +18,8 @@ window.PROJECTS = [
     title: "Build Financial Software with Generative AI",
     desc: "Companion code for the Manning book that I co-authored with Mark Brouwer: building real financial software with test-driven development, Postgres and generative AI.",
     topics: ["fintech", "postgres", "python3", "tdd"],
-    buy: "https://www.manning.com/books/build-financial-software-with-generative-ai-from-scratch"
+    buy: "https://www.manning.com/books/build-financial-software-with-generative-ai-from-scratch",
+    cover: "assets/book-cover.jpg"  // book cover from Manning, shown beside the text
   },
   {
     repo: "math_magic", logo: "assets/logos/math_magic.png", category: "web", lang: "JavaScript",

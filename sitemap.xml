@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pages on www.scttech.com. Update <lastmod> when a page changes meaningfully.
+     Project demos (e.g. /math_magic/) live in their own repos and are found through the links on the home page. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://www.scttech.com/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+</urlset>

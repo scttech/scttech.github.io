@@ -79,7 +79,7 @@
     var links = [el("a", { href: GH + p.repo, rel: "noopener", text: "Code" })];
     if (p.demo) links.unshift(el("a", { href: p.demo, rel: "noopener", class: "live", text: "Live demo ↗" }));
 
-    return el("article", { class: "card" + (p.featured ? " card--featured" : ""), "data-cat": p.category }, [
+    var body = [
       p.featured ? el("span", { class: "badge", text: "Featured" }) : null,
       titleRow(p, el("a", { href: p.demo || GH + p.repo, rel: "noopener", text: p.title })),
       el("p", { class: "card__desc", text: p.desc }),
@@ -89,6 +89,16 @@
       el("div", { class: "card__foot" }, [
         el("span", { class: "lang" }, [el("i", { style: "background:" + color }), document.createTextNode(p.lang)]),
         el("span", { class: "links" }, links)
+      ])
+    ];
+    var cls = "card" + (p.featured ? " card--featured" : "");
+    if (!p.cover) return el("article", { class: cls, "data-cat": p.category }, body);
+    // With a book cover: text on the left, cover on the right (stacked on phones).
+    // The cover links to the purchase page, or to the repo if there's none.
+    return el("article", { class: cls + " card--has-media", "data-cat": p.category }, [
+      el("div", { class: "spot__text" }, body),
+      el("a", { class: "card__cover", href: p.buy || GH + p.repo, target: "_blank", rel: "noopener noreferrer" }, [
+        el("img", { src: p.cover, alt: "Cover of " + p.title, width: "360", height: "451", loading: "lazy", decoding: "async" })
       ])
     ]);
   }
