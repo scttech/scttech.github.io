@@ -1,0 +1,18 @@
+{
+  "_comment": "Repos deliberately left off the site. check-repos.mjs won't report these. Forks and archived repos are skipped automatically.",
+  "ignore": {
+    ".github": "GitHub profile/config repo",
+    "scttech.github.io": "this website",
+    "cs600": "older copy of SNHU_CS600",
+    "Crafting_The_Tool": "upcoming book, add when closer to release",
+    "Perl_TDD": "old sandbox",
+    "RabbitMQ": "old sandbox",
+    "low_code_cobol": "old sandbox",
+    "FF4J": "old sandbox",
+    "Quarkus": "old sandbox",
+    "R-Juypter-Notebooks": "old sandbox",
+    "pygame-click_game": "old sandbox",
+    "python": "early PiBank starting point (PiBank itself is listed)",
+    "JavaTutorials": "old, empty"
+  }
+}

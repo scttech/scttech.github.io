@@ -32,6 +32,48 @@
     return el("div", { class: "card__title" }, [logoImg(p, "card__icon"), h]);
   }
 
+  // ---- Live GitHub stats (stars, last updated) ----
+  // One request to the public GitHub API for all repos, cached in the browser for an hour so
+  // repeat visits don't use up the API's 60-requests-per-hour limit. If it fails, cards just show no stats.
+  var stats = {};
+  var STATS_KEY = "gh-repos-v1", STATS_TTL = 60 * 60 * 1000;
+  var rtf = window.Intl && Intl.RelativeTimeFormat ? new Intl.RelativeTimeFormat("en", { numeric: "auto" }) : null;
+
+  function ago(iso) {
+    var days = Math.round((Date.now() - new Date(iso)) / 864e5);
+    if (!rtf || days > 60) return new Date(iso).toLocaleDateString("en-US", { month: "short", year: "numeric" });
+    if (days < 14) return rtf.format(-days, "day");
+    return rtf.format(-Math.round(days / 7), "week");
+  }
+
+  function statsLine(p) {
+    var s = stats[p.repo.toLowerCase()];
+    if (!s) return null;
+    var parts = [];
+    if (s.stars > 0) parts.push(el("span", { class: "stat", title: s.stars + " GitHub stars" }, [
+      el("span", { class: "star", "aria-hidden": "true", text: "★ " }), document.createTextNode(String(s.stars))
+    ]));
+    parts.push(el("span", { class: "stat", text: "Updated " + ago(s.pushed) }));
+    return el("p", { class: "card__stats" }, parts);
+  }
+
+  function loadStats() {
+    try {
+      var c = JSON.parse(localStorage.getItem(STATS_KEY) || "null");
+      if (c && Date.now() - c.t < STATS_TTL) { stats = c.d; return render(); }
+    } catch (e) { /* storage unavailable (private mode etc.): just fetch */ }
+    fetch("https://api.github.com/users/scttech/repos?per_page=100")
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (repos) {
+        var d = {};
+        repos.forEach(function (r) { d[r.name.toLowerCase()] = { stars: r.stargazers_count, pushed: r.pushed_at }; });
+        stats = d;
+        try { localStorage.setItem(STATS_KEY, JSON.stringify({ t: Date.now(), d: d })); } catch (e) { /* ignore */ }
+        render();
+      })
+      .catch(function () { /* offline or rate-limited: cards simply show no stats */ });
+  }
+
   function card(p) {
     var color = (window.LANG_COLORS || {})[p.lang] || "#8899aa";
     var links = [el("a", { href: GH + p.repo, rel: "noopener", text: "Code" })];
@@ -42,6 +84,7 @@
       titleRow(p, el("a", { href: p.demo || GH + p.repo, rel: "noopener", text: p.title })),
       el("p", { class: "card__desc", text: p.desc }),
       el("ul", { class: "tags" }, p.topics.map(function (t) { return el("li", { text: t }); })),
+      statsLine(p),
       p.buy ? el("a", { class: "buy", href: p.buy, target: "_blank", rel: "noopener noreferrer", text: "Get the book at Manning ↗" }) : null,
       el("div", { class: "card__foot" }, [
         el("span", { class: "lang" }, [el("i", { style: "background:" + color }), document.createTextNode(p.lang)]),
@@ -66,6 +109,7 @@
       el("h3", {}, [el("a", { href: p.demo, target: "_blank", rel: "noopener noreferrer", text: p.title })]),
       el("p", { class: "card__desc", text: p.desc }),
       el("ul", { class: "tags" }, p.topics.map(function (t) { return el("li", { text: t }); })),
+      statsLine(p),
       el("div", { class: "card__foot" }, [
         el("span", { class: "lang" }, [el("i", { style: "background:" + color }), document.createTextNode(p.lang)]),
         el("span", { class: "links" }, [
@@ -142,4 +186,5 @@
   document.getElementById("year").textContent = new Date().getFullYear();
   buildFilters();
   render();
+  loadStats();
 })();

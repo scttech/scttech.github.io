@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | SCTTech</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b1626">
+  <!-- Root-relative paths: GitHub Pages serves this page for a missing URL at any depth. -->
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script>
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) { /* no storage: follow the OS theme */ }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="/" aria-label="SCTTech home">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="4" y="4" width="40" height="40" rx="3" class="mark__sq"/>
+          <circle cx="24" cy="24" r="14" class="mark__ci"/>
+          <path d="M24 13 35 32H13Z" class="mark__tri"/>
+        </svg>
+        <span>SCT<b>Tech</b></span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="/#projects">Projects</a>
+        <a href="/#teaching">Teaching</a>
+        <a href="/#videos">Videos</a>
+        <a href="/#connect">Connect</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="hero notfound">
+    <div class="shapes" aria-hidden="true">
+      <svg viewBox="0 0 600 600">
+        <rect class="s s--sq" x="120" y="120" width="360" height="360" rx="10"/>
+        <circle class="s s--ci" cx="300" cy="300" r="210"/>
+        <path class="s s--tri" d="M300 110 470 410H130Z"/>
+      </svg>
+    </div>
+    <div class="wrap notfound__inner">
+      <p class="eyebrow"><span class="dot"></span> Error 404</p>
+      <h1>You've stepped <span class="grad">off the mat.</span></h1>
+      <p class="lead">This page doesn't exist, or it has moved. No harm done: take a breath, return to center, and try one of these.</p>
+      <div class="cta">
+        <a class="btn btn--primary" href="/">Back to home</a>
+        <a class="btn" href="/#projects">Browse projects</a>
+        <a class="btn" href="https://github.com/scttech?tab=repositories" rel="noopener">All repos on GitHub</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>© SCTTech · Chris Kardell</span>
+      <a href="/">Home</a>
+    </div>
+  </footer>
+  <script src="/js/analytics.js"></script>
+</body>
+</html>
