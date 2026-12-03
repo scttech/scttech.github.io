@@ -11,6 +11,10 @@
   --blue: #0a56ff;
   --accent: #0a56ff;
   --grad: linear-gradient(135deg, #00d2ff 0%, #0a56ff 100%);
+  /* Darker version behind white text (buttons, badges): at least 4.6:1 contrast */
+  --grad-ink: linear-gradient(135deg, #0077cc 0%, #0a4ad6 100%);
+  /* Gradient used as text color: at least 3:1 on the page background (large text) */
+  --grad-text: linear-gradient(135deg, #0091ea 0%, #0a56ff 100%);
   --shadow: 0 1px 2px rgba(20, 35, 60, .06), 0 8px 24px rgba(20, 35, 60, .08);
   --radius: 14px;
   --font-head: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
@@ -21,13 +25,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --ink: #e8eefb; --muted: #9db0cc; --bg: #0b1626; --bg-alt: #0f1d33; --card: #12233d;
-    --line: #223858; --accent: #4da3ff; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+    --line: #223858; --accent: #4da3ff; --grad-text: linear-gradient(135deg, #00d2ff 0%, #4da3ff 100%); --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --ink: #e8eefb; --muted: #9db0cc; --bg: #0b1626; --bg-alt: #0f1d33; --card: #12233d;
-  --line: #223858; --accent: #4da3ff; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+  --line: #223858; --accent: #4da3ff; --grad-text: linear-gradient(135deg, #00d2ff 0%, #4da3ff 100%); --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
   color-scheme: dark;
 }
 
@@ -50,7 +54,7 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; margin: 0; letter
 .nav nav a { color: var(--ink); text-decoration: none; padding: 8px 12px; border-radius: 8px; font-weight: 500; font-size: .95rem; }
 .nav nav a:hover { background: var(--bg-alt); }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font: 700 1.2rem var(--font-head); letter-spacing: .02em; }
-.brand b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand b { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .mark { width: 30px; height: 30px; }
 .mark__sq { fill: none; stroke: var(--ink); stroke-width: 4; }
 .mark__ci { fill: none; stroke: var(--ink); stroke-width: 3.5; }
@@ -64,12 +68,13 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; margin: 0; letter
   radial-gradient(700px 380px at -5% 110%, color-mix(in srgb, var(--blue) 14%, transparent), transparent 70%); }
 .hero__inner { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
 .hero h1 { font-size: clamp(2.3rem, 5.4vw, 4rem); font-weight: 700; }
-.grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.grad { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lead { font-size: 1.15rem; color: var(--muted); max-width: 54ch; margin: 22px 0 28px; }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; font: 600 .8rem var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--grad); }
 .ico { width: 16px; height: 16px; fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linejoin: round; }
 .hero__logo { margin: 0; background: #fff; border-radius: 28px; padding: clamp(16px, 3vw, 32px); box-shadow: var(--shadow), 0 30px 80px rgba(10, 86, 255, .18); justify-self: center; max-width: 440px; }
+.hero__logo picture { display: block; }
 .hero__logo img { width: 100%; height: auto; }
 .shapes { position: absolute; inset: 0; pointer-events: none; opacity: .5; }
 .shapes svg { position: absolute; right: -140px; top: -100px; width: 720px; height: 720px; fill: none; stroke-width: 1.5; }
@@ -82,7 +87,7 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; margin: 0; letter
 .cta--center { justify-content: center; margin-top: 24px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 10px; border: 1.5px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; background: var(--card); transition: transform .15s, box-shadow .15s, border-color .15s; }
 .btn:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow); }
-.btn--primary { background: var(--grad); color: #fff; border-color: transparent; }
+.btn--primary { background: var(--grad-ink); color: #fff; border-color: transparent; }
 .btn--primary:hover { border-color: transparent; box-shadow: 0 8px 24px rgba(10, 86, 255, .35); }
 
 /* SECTIONS */
@@ -98,8 +103,8 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; margin: 0; letter
 .chip span { opacity: .55; margin-left: 2px; }
 .chip:hover { border-color: var(--accent); }
 .chip[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
-:root[data-theme="dark"] .chip[aria-pressed="true"] { background: var(--grad); border-color: transparent; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chip[aria-pressed="true"] { background: var(--grad); border-color: transparent; } }
+:root[data-theme="dark"] .chip[aria-pressed="true"] { background: var(--grad-ink); border-color: transparent; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .chip[aria-pressed="true"] { background: var(--grad-ink); border-color: transparent; } }
 
 /* CARDS */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
@@ -151,9 +156,9 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; margin: 0; letter
 .pager__dot[aria-current="page"] { background: var(--grad); border-color: transparent; transform: scale(1.15); }
 .pager__status { color: var(--muted); font-size: .9rem; min-width: 7ch; text-align: center; }
 
-.buy { align-self: flex-start; position: relative; z-index: 1; padding: 10px 20px; border-radius: 10px; background: var(--grad); color: #fff; font-weight: 600; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.buy { align-self: flex-start; position: relative; z-index: 1; padding: 10px 20px; border-radius: 10px; background: var(--grad-ink); color: #fff; font-weight: 600; text-decoration: none; transition: transform .15s, box-shadow .15s; }
 .buy:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0, 200, 255, .35); }
-.badge { align-self: flex-start; font: 700 .7rem var(--font-head); letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--grad); color: #fff; }
+.badge { align-self: flex-start; font: 700 .7rem var(--font-head); letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--grad-ink); color: #fff; }
 .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .tags li { font-size: .75rem; padding: 2px 9px; border-radius: 999px; background: var(--bg-alt); color: var(--muted); }
 .card__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: .88rem; }
@@ -181,7 +186,7 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; margin: 0; letter
 .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
 .vcard { display: flex; flex-direction: column; gap: 10px; padding: 28px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); text-decoration: none; color: var(--ink); box-shadow: var(--shadow); transition: transform .18s, border-color .18s; }
 .vcard:hover { transform: translateY(-3px); border-color: var(--accent); }
-.vcard__icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--grad); color: #fff; }
+.vcard__icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: var(--grad-ink); color: #fff; }
 .vcard__icon svg { width: 28px; height: 28px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .vcard h3 { font-size: 1.4rem; margin-top: 6px; }
 .vcard p { margin: 0; color: var(--muted); flex: 1; }
