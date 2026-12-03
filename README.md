@@ -2,7 +2,7 @@
 
 Personal site for Chris Kardell: open-source projects, teaching, videos and more.
 
-**Live:** https://scttech.github.io
+**Live:** https://www.scttech.com (GitHub Pages from `main` of scttech/scttech.github.io; DNS at Bluehost)
 
 Plain HTML, CSS and JavaScript with no build step. Open `index.html` or serve the folder.
 
