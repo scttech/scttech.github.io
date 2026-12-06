@@ -36,7 +36,7 @@ window.PROJECTS = [
     demo: "https://scttech.github.io/canvas_studio/"
   },
   {
-    repo: "wardley_maps", category: "web", lang: "JavaScript",
+    repo: "wardley_maps", logo: "assets/logos/wardley_maps.png", category: "web", lang: "JavaScript",
     title: "Wardley Maps",
     desc: "Create and learn about Wardley Maps. Written in HTML, JavaScript and D3.js.",
     topics: ["wardley-maps", "d3js", "html5"]
@@ -88,7 +88,7 @@ window.PROJECTS = [
     demo: "https://scttech.github.io/text_compare_tool/source_compare.html"
   },
   {
-    repo: "database_sizer", category: "tools", lang: "JavaScript",
+    repo: "database_sizer", logo: "assets/logos/database_sizer.png", category: "tools", lang: "JavaScript",
     title: "Database Sizer",
     desc: "A small project to help estimate how big your database will get. Handy for MySQL, Postgres and Oracle.",
     topics: ["database", "mysql", "postgres", "oracle-database"],
