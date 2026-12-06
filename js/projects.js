@@ -29,7 +29,7 @@ window.PROJECTS = [
     demo: "https://scttech.github.io/math_magic/"
   },
   {
-    repo: "canvas_studio", category: "web", lang: "JavaScript",
+    repo: "canvas_studio", logo: "assets/logos/canvas_studio.png", category: "web", lang: "JavaScript",
     title: "Canvas Studio",
     desc: "Learn and work with Lean Canvas, Business Model Canvas, SWOT, Empathy Map, Value Proposition and more, all in the browser.",
     topics: ["lean", "swot-analysis", "d3js", "html5"],
@@ -48,7 +48,7 @@ window.PROJECTS = [
     topics: ["domain-driven-design", "domainstorytelling", "html", "css"]
   },
   {
-    repo: "algorithm_visualization", logo: "assets/logos/algorithm_visualization.svg", category: "web", lang: "JavaScript",
+    repo: "algorithm_visualization", logo: "assets/logos/algorithm_visualization.png", category: "web", lang: "JavaScript",
     title: "Algorithm Visualization",
     desc: "A fun project to watch different algorithms in action, step by step.",
     topics: ["algorithms", "d3js", "javascript"],

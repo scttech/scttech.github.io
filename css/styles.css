@@ -132,12 +132,12 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; margin: 0; letter
 .card--spotlight .btn--primary { color: #fff; }
 /* Project logos (square icons) */
 .card__title { display: flex; align-items: center; gap: 12px; }
-.card__icon { width: 44px; height: 44px; flex: none; border-radius: 10px; object-fit: contain; box-shadow: 0 1px 3px rgba(20, 35, 60, .15); }
+.card__icon { width: 44px; height: 44px; flex: none; border-radius: 10px; object-fit: contain; background: #fff; box-shadow: 0 1px 3px rgba(20, 35, 60, .15); }
 .card__icon[src$=".svg"] { box-shadow: none; border-radius: 0; }
 .card--has-media { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; }
 .spot__text { display: flex; flex-direction: column; gap: 12px; }
 .spot__media { width: 150px; }
-.spot__media img { width: 100%; height: auto; border-radius: 28px; box-shadow: var(--shadow); }
+.spot__media img { width: 100%; height: auto; border-radius: 28px; background: #fff; box-shadow: var(--shadow); }
 .spot__media img[src$=".svg"] { box-shadow: none; border-radius: 0; }
 @media (max-width: 760px) {
   .card--has-media { grid-template-columns: 1fr; }
