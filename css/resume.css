@@ -34,6 +34,7 @@
 .node__shape { fill: var(--card); stroke: var(--c); stroke-width: 1.5; stroke-linejoin: round; }
 /* Logos need a white backing in both themes (several are dark blue). */
 .node--logo .node__shape { fill: #fff; }
+.node--logo .node__initials { fill: #14233c; } /* dark text for the white backing, in both themes */
 .node__initials { font: 700 18px var(--font-head); fill: var(--ink); text-anchor: middle; }
 .node__name { font: 700 15px var(--font-head); fill: var(--ink); }
 .node__when { font: 400 12.5px var(--font-body); fill: var(--muted); }
@@ -51,6 +52,17 @@
 .stop--martial { --c: var(--map-martial); }
 .stop--education { --c: var(--map-education); }
 #detail { margin-top: 28px; }
+.stop__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.stop__logo { flex: none; display: flex; align-items: center; justify-content: center; min-width: 76px; height: 76px; padding: 9px; background: #fff; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+.stop__logo img { display: block; width: auto; height: auto; max-width: 112px; max-height: 58px; object-fit: contain; }
+.stop__logo--text { font: 700 1.35rem var(--font-head); color: #14233c; }
+.stop__logo--text.is-vertical { writing-mode: vertical-rl; white-space: nowrap; letter-spacing: .05em; font-size: 1rem; line-height: 1; }
+@media (max-width: 560px) {
+  .stop__logo { min-width: 56px; height: 56px; padding: 6px; border-radius: 12px; }
+  .stop__logo img { max-width: 80px; max-height: 42px; }
+  .stop__logo--text.is-vertical { font-size: .8rem; }
+  .stop__head { gap: 12px; }
+}
 .stop h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); margin-top: 6px; }
 .stop__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0; font-size: .88rem; color: var(--muted); }
 .stop__type { font: 700 .75rem var(--font-head); letter-spacing: .1em; text-transform: uppercase; color: var(--c); }

@@ -46,13 +46,25 @@
       link = el("a", external ? { class: "btn btn--primary btn--sm", href: d.link.href, target: "_blank", rel: "noopener noreferrer", text: d.link.text + " ↗" }
                               : { class: "btn btn--primary btn--sm", href: d.link.href, text: d.link.text + " →" });
     }
+    // Logo tile at the top right. Decorative: the organization's name is right beside it.
+    var logo = null;
+    if (d.icon) {
+      logo = el("div", { class: "stop__logo" }, [el("img", { src: d.icon, alt: "" })]);
+    } else if (d.plate) {
+      logo = el("div", { class: "stop__logo stop__logo--text" + (d.stack ? " is-vertical" : ""), "aria-hidden": "true", text: d.initials });
+    }
     return [
-      el("p", { class: "stop__meta" }, [
-        el("span", { class: "stop__type stop__type--" + d.type, text: TYPES[d.type].label }),
-        el("span", { text: d.dates || d.when })
+      el("div", { class: "stop__head" }, [
+        el("div", {}, [
+          el("p", { class: "stop__meta" }, [
+            el("span", { class: "stop__type stop__type--" + d.type, text: TYPES[d.type].label }),
+            el("span", { text: d.dates || d.when })
+          ]),
+          el("h2", { text: d.title }),
+          el("p", { class: "stop__org", text: d.org })
+        ]),
+        logo
       ]),
-      el("h2", { text: d.title }),
-      el("p", { class: "stop__org", text: d.org }),
       d.about ? el("p", { class: "stop__about", text: d.about }) : null,
       el("ul", { class: "stop__list" }, d.highlights.map(function (h) { return el("li", { text: h }); })),
       d.tags ? el("ul", { class: "tags" }, d.tags.map(function (t) { return el("li", { text: t }); })) : null,
@@ -105,7 +117,7 @@
     var center = svg.append("path").attr("class", "road__line").attr("d", road);
 
     var node = svg.selectAll(".node").data(data).join("g")
-      .attr("class", function (d) { return "node node--" + d.type + (d.icon ? " node--logo" : ""); })
+      .attr("class", function (d) { return "node node--" + d.type + (d.icon || d.plate ? " node--logo" : ""); })
       .attr("transform", function (_, i) { return "translate(" + points[i] + ")"; })
       .attr("tabindex", 0)
       .attr("role", "button")
@@ -134,11 +146,19 @@
       var dy = d.type === "writing" ? 7 : 0; // a triangle's visual center is lower
       if (d.icon) {
         // Logos are fitted inside this box, keeping their proportions. Triangles have less room.
-        var w = d.type === "writing" ? 34 : 46, h = d.type === "writing" ? 38 : 42;
+        var small = d.type === "writing" || d.type === "martial";
+        var w = d.type === "writing" ? 34 : small ? 38 : 46, h = d.type === "writing" ? 38 : small ? 38 : 42;
         g.append("image").attr("href", d.icon).attr("x", -w / 2).attr("y", -h / 2 + dy).attr("width", w).attr("height", h);
+      } else if (d.stack) {
+        // One character per line, read top to bottom like vertical Japanese writing.
+        var chars = Array.from(d.initials), lh = 16;
+        var t = g.append("text").attr("class", "node__initials").style("font-size", "15px");
+        chars.forEach(function (ch, i) {
+          t.append("tspan").attr("x", 0).attr("y", (i - (chars.length - 1) / 2) * lh + dy).attr("dy", ".35em").text(ch);
+        });
       } else {
         g.append("text").attr("class", "node__initials").attr("y", dy).attr("dy", ".35em")
-          .style("font-size", (d.initials || "").length > 3 ? "13px" : "18px").text(d.initials);
+          .style("font-size", (d.initials || "").length > 3 ? "13px" : (d.initials || "").length === 3 ? "15px" : "18px").text(d.initials);
       }
     });
 

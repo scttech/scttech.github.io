@@ -10,6 +10,8 @@
 //   org         company / school / publisher (and location)
 //   icon        optional logo, e.g. "assets/companies/fis-icon.png" (roughly square works best; trim any margins)
 //   initials    shown on the map when there's no icon (1–4 characters)
+//   plate       optional; true gives a no-logo stop the same white backing the logo stops have
+//   stack       optional; true writes the initials one character per line, top to bottom
 //   about       optional sentence or two about the organization
 //   highlights  list of accomplishments
 //   tags        optional skills / technologies
@@ -17,7 +19,7 @@
 
 window.RESUME = [
   {
-    type: "martial", label: "Aikido", when: "1987", initials: "合",
+    type: "martial", label: "Aikido", when: "1987", initials: "合気道", stack: true, plate: true,
     title: "Started Aikido", org: "Black belt",
     highlights: [
       "Began training in Aikido in 1987",
@@ -65,7 +67,7 @@ window.RESUME = [
     highlights: ["Graduated cum laude", "Member of the Delta Epsilon Tau Honor Society"]
   },
   {
-    type: "martial", label: "Jiu-Jitsu", when: "2016", initials: "柔",
+    type: "martial", label: "Jiu-Jitsu", when: "2016", icon: "assets/companies/brazil-flag.svg", initials: "柔",
     title: "Started Brazilian Jiu-Jitsu", org: "Brown belt",
     highlights: [
       "Began training in Brazilian Jiu-Jitsu in 2016",
@@ -78,9 +80,9 @@ window.RESUME = [
     title: "Senior Software Developer", org: "Centennial Bank / Digital Era Banking Services · Longwood, FL",
     about: "A top-100 US bank by asset size ($22+ billion) that regularly appears on the Forbes list of World's Best Banks. I'm part of a small development team specializing in financial software.",
     highlights: [
-      "Develop Android and iOS mobile products in React Native with a Perl backend, used by over 150k customers with over 2 million monthly logins, saving the bank over $1.5 million annually",
+      "Develop Android and iOS mobile products in React Native with a Perl backend, used by over 150k customers with around 100k daily users, saving the bank over $1.5 million annually",
       "Develop OAUTH2 solution for integration with PLAID",
-      "Develop and support Internet Banking software as part of a small team",
+      "Develop and support Internet/Mobile Banking software as part of a small team",
       "Work with customers to gather requirements and give feedback on Agile stories",
       "Use Python for load testing with Locust and browser automation with Playwright"
     ],
