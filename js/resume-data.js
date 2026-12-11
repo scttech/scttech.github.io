@@ -62,7 +62,7 @@ window.RESUME = [
     tags: ["Java", "COBOL", "UNIX/Linux Shell", "SQL", "Perl", "C", "XML", "MQ", "JUnit", "Selenium", "Jenkins", "SonarQube", "HP Fortify", "Asterisk", "VB.NET", "RPG", "AS400", "MVS", "VSE", "Solaris"]
   },
   {
-    type: "education", label: "M.S. in Computer Science", when: "2010", dates: "December 2010", icon: "assets/companies/american-sentinel-icon.png", initials: "AS",
+    type: "education", label: "M.S. Computer Science", when: "2010", dates: "December 2010", icon: "assets/companies/american-sentinel-icon.png", initials: "AS",
     title: "Master's Degree, Computer Science", org: "American Sentinel University · Aurora, CO",
     highlights: ["Graduated cum laude", "Member of the Delta Epsilon Tau Honor Society"]
   },

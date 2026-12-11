@@ -42,7 +42,7 @@ window.PROJECTS = [
     topics: ["wardley-maps", "d3js", "html5"]
   },
   {
-    repo: "domain_storytelling", category: "web", lang: "JavaScript",
+    repo: "domain_storytelling", logo: "assets/logos/domain_storytelling.png", category: "web", lang: "JavaScript",
     title: "Domain Storytelling Editor",
     desc: "A browser-based editor for Domain Storytelling diagrams, a collaborative technique from the domain-driven design world.",
     topics: ["domain-driven-design", "domainstorytelling", "html", "css"]
@@ -67,6 +67,12 @@ window.PROJECTS = [
     desc: "Learn 3D on the web with Babylon.js through small, focused examples.",
     topics: ["babylonjs", "html5", "javascript", "css"],
     demo: "https://scttech.github.io/babylonjs_samples/"
+  },
+  {
+    repo: "system_cleaner", logo: "assets/logos/system_cleaner.png", category: "tools", lang: "Rust",
+    title: "Tidy",
+    desc: "A free, open-source system cleanup utility for Windows, macOS and Linux with a friendly GUI. It reports real, verifiable numbers and never deletes anything without your review. Pre-release.",
+    topics: ["rust", "tauri", "cross-platform", "desktop-app"]
   },
   {
     repo: "vaadin_checker", logo: "assets/logos/vaadin_checker.png", category: "tools", lang: "TypeScript",
@@ -142,5 +148,5 @@ window.PROJECTS = [
 // GitHub-style language colors
 window.LANG_COLORS = {
   JavaScript: "#f1e05a", TypeScript: "#3178c6", Python: "#3572a5", Kotlin: "#a97bff",
-  "C++": "#f34b7d", HTML: "#e34c26", Java: "#b07219"
+  "C++": "#f34b7d", Rust: "#dea584", HTML: "#e34c26", Java: "#b07219"
 };
