@@ -237,7 +237,7 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; margin: 0; letter
   .nav nav a:not(.theme) { padding: 8px; font-size: .88rem; }
 }
 @media (max-width: 520px) {
-  .nav nav a[href="#about"] { display: none; }
+  .nav nav a[href$="#about"], .nav nav a[href$="#videos"] { display: none; }
   .brand span { display: none; }  /* keep just the mark so the nav fits */
   .nav nav { gap: 0; }
   .nav nav a:not(.theme) { padding: 8px 6px; }

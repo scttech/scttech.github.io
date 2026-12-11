@@ -17,5 +17,7 @@ Plain HTML, CSS and JavaScript with no build step. Open `index.html` or serve th
   want to leave off to `tools/repo-ignore.json`.
 - **Analytics:** GoatCounter, configured in `js/analytics.js` (`GOATCOUNTER_CODE`; empty turns it off).
   Dashboard: https://scttech.goatcounter.com
+- **Interactive resume:** `resume.html`. Edit the stops in `js/resume-data.js` (the file explains each field);
+  company icons can go in `assets/companies/`. The map is drawn with d3 (vendored in `js/vendor/`).
 - **Colors and layout:** `css/styles.css`. The theme comes from the logo: navy (Square), white (Circle),
   cyan to blue (Triangle).

@@ -1,0 +1,81 @@
+/* Interactive resume. Builds on styles.css (colors, nav, buttons, tags). */
+:root {
+  --map-work: #0a56ff;
+  --map-teaching: #0891b2;
+  --map-writing: #c2410c;
+  --map-martial: #6d4aff;
+  --map-education: #15803d;
+  --road: #dbe3ee;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --map-work: #4da3ff; --map-teaching: #22d3ee; --map-writing: #fb923c; --map-martial: #a78bfa; --map-education: #4ade80; --road: #223858; }
+}
+:root[data-theme="dark"] { --map-work: #4da3ff; --map-teaching: #22d3ee; --map-writing: #fb923c; --map-martial: #a78bfa; --map-education: #4ade80; --road: #223858; }
+
+.resume { padding: clamp(36px, 6vw, 64px) 0 clamp(56px, 8vw, 96px); }
+.resume h1 { font-size: clamp(2rem, 4.6vw, 3.2rem); }
+
+.legend { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 24px 0 8px; padding: 0; font-size: .9rem; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.legend svg { width: 16px; height: 16px; fill: none; stroke-width: 2.6; stroke-linejoin: round; }
+
+/* Map */
+#map { min-height: 330px; }
+#map svg { display: block; overflow: visible; }
+.road { fill: none; stroke: var(--road); stroke-width: 18; stroke-linecap: round; }
+.road__line { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 9; opacity: .6; }
+.node { cursor: pointer; outline: none; }
+.node--work { --c: var(--map-work); }
+.node--teaching { --c: var(--map-teaching); }
+.node--writing { --c: var(--map-writing); }
+.node--martial { --c: var(--map-martial); }
+.node--education { --c: var(--map-education); }
+.node__inner { transition: transform .18s; }
+.node__shape { fill: var(--card); stroke: var(--c); stroke-width: 1.5; stroke-linejoin: round; }
+/* Logos need a white backing in both themes (several are dark blue). */
+.node--logo .node__shape { fill: #fff; }
+.node__initials { font: 700 18px var(--font-head); fill: var(--ink); text-anchor: middle; }
+.node__name { font: 700 15px var(--font-head); fill: var(--ink); }
+.node__when { font: 400 12.5px var(--font-body); fill: var(--muted); }
+.node:hover .node__inner { transform: scale(1.12); }
+.node.is-selected .node__inner { transform: scale(1.18); }
+.node.is-selected .node__shape { fill: color-mix(in srgb, var(--c) 20%, var(--card)); stroke-width: 2.5; filter: drop-shadow(0 6px 10px color-mix(in srgb, var(--c) 45%, transparent)); }
+.node.is-selected.node--logo .node__shape { fill: #fff; stroke-width: 2.5; }
+.node.is-selected .node__name { fill: var(--c); }
+.node:focus-visible .node__shape { stroke: var(--cyan); stroke-width: 5; }
+
+/* Details */
+.stop { --c: var(--map-work); background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px clamp(18px, 3vw, 32px); }
+.stop--teaching { --c: var(--map-teaching); }
+.stop--writing { --c: var(--map-writing); }
+.stop--martial { --c: var(--map-martial); }
+.stop--education { --c: var(--map-education); }
+#detail { margin-top: 28px; }
+.stop h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); margin-top: 6px; }
+.stop__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0; font-size: .88rem; color: var(--muted); }
+.stop__type { font: 700 .75rem var(--font-head); letter-spacing: .1em; text-transform: uppercase; color: var(--c); }
+.stop__org { margin: 6px 0 0; font-weight: 600; color: var(--muted); }
+.stop__about { margin: 12px 0 0; max-width: 75ch; color: var(--muted); }
+.stop__list { margin: 16px 0; padding-left: 20px; max-width: 75ch; }
+.stop__list li { margin-bottom: 6px; }
+.stop__list li::marker { color: var(--c); }
+.stop .tags { margin-bottom: 16px; }
+.stop__nav { display: flex; justify-content: space-between; margin-top: 8px; }
+.pager__btn:disabled { opacity: .4; cursor: default; transform: none; border-color: var(--line); }
+
+/* Certifications, awards, strengths */
+#extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; margin-top: 36px; }
+.extra { background: var(--bg-alt); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+.extra h2 { font-size: 1.15rem; }
+.extra ul { margin: 12px 0 0; padding-left: 18px; font-size: .93rem; color: var(--muted); }
+.extra li { margin-bottom: 6px; }
+
+/* Full list */
+.fulllist { margin-top: 36px; }
+.fulllist summary { cursor: pointer; font: 700 1.1rem var(--font-head); }
+#all { display: grid; gap: 16px; margin-top: 18px; }
+
+@media print {
+  .nav, .footer, .legend, #map, #detail, .skip { display: none !important; }
+  .stop { box-shadow: none; break-inside: avoid; }
+}
