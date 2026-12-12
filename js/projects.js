@@ -89,7 +89,7 @@ window.PROJECTS = [
     topics: ["spring-boot", "spring-security", "vscode-extension", "java"]
   },
   {
-    repo: "text_compare_tool", category: "tools", lang: "JavaScript",
+    repo: "text_compare_tool", logo: "assets/logos/text_compare_tool.png", category: "tools", lang: "JavaScript",
     title: "Text Compare Tool",
     desc: "A web-based tool to compare files side by side.",
     topics: ["javascript", "diff"],
