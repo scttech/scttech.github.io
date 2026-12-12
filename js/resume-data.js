@@ -64,7 +64,8 @@ window.RESUME = [
   {
     type: "education", label: "M.S. Computer Science", when: "2010", dates: "December 2010", icon: "assets/companies/american-sentinel-icon.png", initials: "AS",
     title: "Master's Degree, Computer Science", org: "American Sentinel University · Aurora, CO",
-    highlights: ["Graduated cum laude", "Member of the Delta Epsilon Tau Honor Society"]
+    highlights: ["Graduated cum laude", "Member of the Delta Epsilon Tau Honor Society"],
+    tags: ["Java", "Operating Systems", "Parallel Computing"]
   },
   {
     type: "martial", label: "Jiu-Jitsu", when: "2016", icon: "assets/companies/brazil-flag.svg", initials: "柔",
@@ -91,7 +92,8 @@ window.RESUME = [
   {
     type: "education", label: "M.S. Data Analytics", when: "2023", dates: "June 2023", icon: "assets/companies/snhu-icon.png", initials: "SNHU",
     title: "Master's Degree, Information Systems: Data Analytics", org: "Southern New Hampshire University · Manchester, NH",
-    highlights: ["Earned a second master's degree, focused on data analytics", "Programming done in both R and Python"]
+    highlights: ["Earned a second master's degree, focused on data analytics", "Programming done in both R and Python"],
+    tags: ["R", "Python", "Statistics", "Data Analytics"]
   },
   {
     type: "writing", label: "Manning Book", when: "2025", icon: "assets/book-cover.jpg",
@@ -107,7 +109,7 @@ window.RESUME = [
   {
     type: "teaching", label: "SNHU Faculty", when: "2025 – Present", dates: "June 2025 – Present", icon: "assets/companies/snhu-icon.png", initials: "SNHU",
     title: "Computer Science Adjunct Faculty", org: "Southern New Hampshire University",
-    about: "A private, nonprofit, accredited university with more than 3,000 on-campus students and over 200,000 online.",
+    about: "A private, nonprofit, accredited university with more than 3,000 on-campus students and over 200,000 online.  I teach classes at both the graduate and undergraduate level.",
     highlights: [
       "CS-350: Emerging Systems Architectures & Technologies",
       "CS-360: Mobile Architecture & Programming",
