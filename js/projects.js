@@ -39,13 +39,15 @@ window.PROJECTS = [
     repo: "wardley_maps", logo: "assets/logos/wardley_maps.png", category: "web", lang: "JavaScript",
     title: "Wardley Maps",
     desc: "Create and learn about Wardley Maps. Written in HTML, JavaScript and D3.js.",
-    topics: ["wardley-maps", "d3js", "html5"]
+    topics: ["wardley-maps", "d3js", "html5"],
+    demo: "https://www.scttech.com/wardley_maps/index.html"
   },
   {
     repo: "domain_storytelling", logo: "assets/logos/domain_storytelling.png", category: "web", lang: "JavaScript",
     title: "Domain Storytelling Editor",
     desc: "A browser-based editor for Domain Storytelling diagrams, a collaborative technique from the domain-driven design world.",
-    topics: ["domain-driven-design", "domainstorytelling", "html", "css"]
+    topics: ["domain-driven-design", "domainstorytelling", "html", "css"],
+    demo: "https://www.scttech.com/domain_storytelling/index.html"
   },
   {
     repo: "algorithm_visualization", logo: "assets/logos/algorithm_visualization.png", category: "web", lang: "JavaScript",
