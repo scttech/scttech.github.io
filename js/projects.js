@@ -103,6 +103,12 @@ window.PROJECTS = [
     demo: "https://scttech.github.io/database_sizer/"
   },
   {
+    repo: "GameTimer", logo: "assets/logos/gametimer.png", category: "mobile", lang: "Kotlin",
+    title: "GameTimer",
+    desc: "An Android app that helps kids earn and manage their video game time, with warnings on the TV and a lockout when time runs out.",
+    topics: ["android", "kotlin", "webos", "smart-home"]
+  },
+  {
     repo: "open_fitness", logo: "assets/logos/open_fitness.png", category: "mobile", lang: "Kotlin",
     title: "Open Fitness",
     desc: "A mobile fitness app for Android, written in Kotlin.",
