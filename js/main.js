@@ -32,11 +32,12 @@
     return el("div", { class: "card__title" }, [logoImg(p, "card__icon"), h]);
   }
 
-  // ---- Live GitHub stats (stars, last updated) ----
+  // ---- Live GitHub data (description, stars, last updated) ----
   // One request to the public GitHub API for all repos, cached in the browser for an hour so
-  // repeat visits don't use up the API's 60-requests-per-hour limit. If it fails, cards just show no stats.
+  // repeat visits don't use up the API's 60-requests-per-hour limit. If it fails, cards show no stats
+  // and use the descriptions in projects.js.
   var stats = {};
-  var STATS_KEY = "gh-repos-v1", STATS_TTL = 60 * 60 * 1000;
+  var STATS_KEY = "gh-repos-v2", STATS_TTL = 60 * 60 * 1000;
   var rtf = window.Intl && Intl.RelativeTimeFormat ? new Intl.RelativeTimeFormat("en", { numeric: "auto" }) : null;
 
   function ago(iso) {
@@ -44,6 +45,12 @@
     if (!rtf || days > 60) return new Date(iso).toLocaleDateString("en-US", { month: "short", year: "numeric" });
     if (days < 14) return rtf.format(-days, "day");
     return rtf.format(-Math.round(days / 7), "week");
+  }
+
+  // The repo's "About" text on GitHub, or the one in projects.js if that is empty or not loaded.
+  function description(p) {
+    var s = stats[p.repo.toLowerCase()];
+    return (s && s.desc) || p.desc;
   }
 
   function statsLine(p) {
@@ -66,12 +73,12 @@
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (repos) {
         var d = {};
-        repos.forEach(function (r) { d[r.name.toLowerCase()] = { stars: r.stargazers_count, pushed: r.pushed_at }; });
+        repos.forEach(function (r) { d[r.name.toLowerCase()] = { stars: r.stargazers_count, pushed: r.pushed_at, desc: (r.description || "").trim() }; });
         stats = d;
         try { localStorage.setItem(STATS_KEY, JSON.stringify({ t: Date.now(), d: d })); } catch (e) { /* ignore */ }
         render();
       })
-      .catch(function () { /* offline or rate-limited: cards simply show no stats */ });
+      .catch(function () { /* offline or rate-limited: cards show no stats and keep their own descriptions */ });
   }
 
   function card(p) {
@@ -82,7 +89,7 @@
     var body = [
       p.featured ? el("span", { class: "badge", text: "Featured" }) : null,
       titleRow(p, el("a", { href: p.demo || GH + p.repo, rel: "noopener", text: p.title })),
-      el("p", { class: "card__desc", text: p.desc }),
+      el("p", { class: "card__desc", text: description(p) }),
       el("ul", { class: "tags" }, p.topics.map(function (t) { return el("li", { text: t }); })),
       statsLine(p),
       p.buy ? el("a", { class: "buy", href: p.buy, target: "_blank", rel: "noopener noreferrer", text: "Get the book at Manning ↗" }) : null,
@@ -117,7 +124,7 @@
     var text = el("div", { class: "spot__text" }, [
       el("span", { class: "badge badge--spot", text: "Spotlight" }),
       el("h3", {}, [el("a", { href: p.demo, target: "_blank", rel: "noopener noreferrer", text: p.title })]),
-      el("p", { class: "card__desc", text: p.desc }),
+      el("p", { class: "card__desc", text: description(p) }),
       el("ul", { class: "tags" }, p.topics.map(function (t) { return el("li", { text: t }); })),
       statsLine(p),
       el("div", { class: "card__foot" }, [

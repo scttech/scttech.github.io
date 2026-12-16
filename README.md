@@ -11,6 +11,8 @@ Plain HTML, CSS and JavaScript with no build step. Open `index.html` or serve th
 - **Projects:** edit `js/projects.js`. Each entry has a `repo`, `title`, `desc`, `category`, `lang` and `topics`,
   plus optional `demo` (live URL, which also makes it eligible for the Spotlight), `logo` (square image in
   `assets/logos/`), `featured` and `buy`.
+  Cards show the repo's "About" text from GitHub; `desc` is the fallback when that is empty or GitHub
+  can't be reached.
 - **Teaching, videos, about, connect:** edit `index.html`.
 - **Check for new repos:** `node tools/check-repos.mjs` lists public repos that aren't on the site yet,
   links to repos that are gone or archived, and GitHub Pages demos the site doesn't link. Add repos you
