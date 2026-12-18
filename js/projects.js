@@ -109,6 +109,12 @@ window.PROJECTS = [
     topics: ["android", "kotlin", "webos", "smart-home"]
   },
   {
+    repo: "OpenMartialArts", logo: "assets/logos/open_martial_arts.png", category: "mobile", lang: "Kotlin",
+    title: "Open Martial Arts",
+    desc: "An Android technique video library that a martial arts school can make its own, with its logo, colors, categories and rank tests.",
+    topics: ["android", "kotlin", "martial-arts", "bjj"]
+  },
+  {
     repo: "open_fitness", logo: "assets/logos/open_fitness.png", category: "mobile", lang: "Kotlin",
     title: "Open Fitness",
     desc: "A mobile fitness app for Android, written in Kotlin.",
