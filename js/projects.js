@@ -77,6 +77,12 @@ window.PROJECTS = [
     topics: ["rust", "tauri", "cross-platform", "desktop-app"]
   },
   {
+    repo: "ach_validation", logo: "assets/logos/ach_validation.png", category: "tools", lang: "TypeScript",
+    title: "ACH File Validator",
+    desc: "A VS Code extension to validate, preview and analyze NACHA ACH payment files, with quick fixes and metrics, entirely on your machine.",
+    topics: ["ach", "nacha", "vscode-plugin", "fintech"]
+  },
+  {
     repo: "vaadin_checker", logo: "assets/logos/vaadin_checker.png", category: "tools", lang: "TypeScript",
     title: "Vaadin Checker",
     desc: "A VS Code extension for Vaadin that provides a linter for your Java views.",
