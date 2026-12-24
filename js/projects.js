@@ -83,6 +83,12 @@ window.PROJECTS = [
     topics: ["ach", "nacha", "vscode-plugin", "fintech"]
   },
   {
+    repo: "bai2_validation", logo: "assets/logos/bai2_validation.png", category: "tools", lang: "TypeScript",
+    title: "BAI2 File Validator",
+    desc: "A VS Code extension to validate, preview and analyze BAI2 bank reporting files, with metrics, entirely on your machine.",
+    topics: ["bai2", "bai2-files", "vscode-plugin", "fintech"]
+  },
+  {
     repo: "vaadin_checker", logo: "assets/logos/vaadin_checker.png", category: "tools", lang: "TypeScript",
     title: "Vaadin Checker",
     desc: "A VS Code extension for Vaadin that provides a linter for your Java views.",
@@ -152,10 +158,11 @@ window.PROJECTS = [
     topics: ["blender", "blender-python"]
   },
   {
-    repo: "BlocklyAsterisk", category: "tools", lang: "JavaScript",
+    repo: "BlocklyAsterisk", logo: "assets/logos/blockly_asterisk.png", category: "tools", lang: "JavaScript",
     title: "Blockly Asterisk",
     desc: "Using Blockly's visual blocks to develop Asterisk telephony scripts.",
-    topics: ["blockly", "asterisk"]
+    topics: ["blockly", "asterisk"],
+    demo: "https://www.scttech.com/BlocklyAsterisk/"
   },
   {
     repo: "pibank", category: "tools", lang: "Python",
