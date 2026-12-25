@@ -64,6 +64,13 @@ window.PROJECTS = [
     demo: "https://scttech.github.io/operating_system_concepts/"
   },
   {
+    repo: "portfolio_analyzer", category: "web", lang: "TypeScript",
+    title: "Portfolio Analyzer",
+    desc: "Build and compare stock and ETF portfolios in the browser. Your data stays in local storage. For education only, not financial advice.",
+    topics: ["portfolio", "etf", "typescript", "react"],
+    demo: "https://www.scttech.com/portfolio_analyzer/"
+  },
+  {
     repo: "babylonjs_samples", category: "learning", lang: "HTML",
     title: "Babylon.js Samples",
     desc: "Learn 3D on the web with Babylon.js through small, focused examples.",
